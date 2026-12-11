@@ -12,7 +12,7 @@ public interface Matrix<T> {
 
     int size();
 
-    T create(double[][] data);
+    T create(double[][] matrix);
 
     default T identityMatrix() {
         double[][] result = new double[size()][size()];
