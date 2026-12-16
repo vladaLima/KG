@@ -8,15 +8,6 @@ import java.awt.*;
 
 public class GraphicConveyor {
 
-    public static Matrix4x4 rotateScaleTranslate() {
-        return new Matrix4x4(new double[][]{
-                {1, 0, 0, 0},
-                {0, 1, 0, 0},
-                {0, 0, 1, 0},
-                {0, 0, 0, 1}
-        });
-    }
-
     public static Matrix4x4 lookAt(Vector3 eye, Vector3 target) {
         return lookAt(eye, target, new Vector3(0, 1, 0));
     }
@@ -72,6 +63,19 @@ public class GraphicConveyor {
 
 
     public static Matrix4x4 perspective(double fov, double aspectRatio, double nearPlane, double farPlane) {
+        if (!Double.isFinite(fov) || fov <= 0 || fov >= Math.PI / 2) {
+            throw new IllegalArgumentException("FOV must be finite and between 0 and PI/2 radians");
+        }
+        if (!Double.isFinite(aspectRatio) || aspectRatio <= 0) {
+            throw new IllegalArgumentException("Aspect ratio must be finite and positive");
+        }
+        if (!Double.isFinite(nearPlane) || nearPlane <= 0) {
+            throw new IllegalArgumentException("Near plane must be finite and positive");
+        }
+        if (!Double.isFinite(farPlane) || farPlane <= nearPlane) {
+            throw new IllegalArgumentException("Far plane must be finite and greater than near plane");
+        }
+
         double tangentMinusOnDegree = 1.0 / Math.tan(fov);
 
         return new Matrix4x4(new double[][]{

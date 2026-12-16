@@ -1,5 +1,6 @@
 package com.cgvsu.render_engine;
 
+import com.cgvsu.math.AffineTransform;
 import com.cgvsu.math.Matrix4x4;
 import com.cgvsu.math.Vector3;
 import com.cgvsu.math.Vector4;
@@ -13,13 +14,12 @@ import java.util.List;
 
 import static com.cgvsu.render_engine.GraphicConveyor.*;
 
-
 // ВАЖНО: надо реализовать метод clipping для дальнейшей работы, все описание в GraphicConveyor над методом isPointInsideNdcAfterPerspectiveDivide()
 
 public class RenderEngine {
 
-    public static void render(GraphicsContext graphicsContext, Camera camera, Model mesh, int width, int height) {
-        Matrix4x4 modelMatrix = rotateScaleTranslate();
+    public static void render(GraphicsContext graphicsContext, Camera camera, Model mesh, AffineTransform affineTransform, int width, int height) {
+        Matrix4x4 modelMatrix = affineTransform.getModelMatrix();
         Matrix4x4 viewMatrix = camera.getViewMatrix();
         Matrix4x4 projectionMatrix = camera.getProjectionMatrix();
 
@@ -32,9 +32,7 @@ public class RenderEngine {
         int nPolygons = polygons.size();
 
         for (int polygonInd = 0; polygonInd < nPolygons; polygonInd++) {
-
             int nVerticesInPolygon = polygons.get(polygonInd).getVertexIndices().size();
-
             ArrayList<Point> resultPoints = new ArrayList<>();
 
             for (int vertexInPolygonInd = 0; vertexInPolygonInd < nVerticesInPolygon; vertexInPolygonInd++) {

@@ -18,6 +18,7 @@ import java.io.File;
 
 import com.cgvsu.math.Vector3;
 import com.cgvsu.model.Model;
+import com.cgvsu.math.AffineTransform;
 import com.cgvsu.objreader.ObjReader;
 import com.cgvsu.render_engine.Camera;
 
@@ -32,6 +33,8 @@ public class GuiController {
     private Canvas canvas;
 
     private Model mesh = null;
+
+    private final AffineTransform affineTransform = new AffineTransform();
 
     private Camera camera = new Camera(new Vector3(0, 0, 3), new Vector3(0, 0, 0), 1.0, 1, 0.01, 100);
 
@@ -50,10 +53,16 @@ public class GuiController {
             double height = canvas.getHeight();
 
             canvas.getGraphicsContext2D().clearRect(0, 0, width, height);
+
+            // Не выполняем рендеринг, если Canvas ещё не получил размеры
+            if (width <= 0 || height <= 0) {
+                return;
+            }
+
             camera.setAspectRatio(width / height);
 
             if (mesh != null) {
-                RenderEngine.render(canvas.getGraphicsContext2D(), camera, mesh, (int) width, (int) height);
+                RenderEngine.render(canvas.getGraphicsContext2D(), camera, mesh, affineTransform, (int) width, (int) height);
             }
         });
 
